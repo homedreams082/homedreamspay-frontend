@@ -1,0 +1,410 @@
+
+.passport-application-page {
+  background: #f7f9fc;
+  min-height: 70vh;
+}
+
+.passport-application-header {
+  background: linear-gradient(115deg, #102748, #1d4779);
+  color: #fff;
+  padding: 45px 0 55px;
+}
+
+.application-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #d5e0ef;
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.application-back-link:hover {
+  color: #54d6a6;
+}
+
+.application-eyebrow {
+  display: block;
+  color: #54d6a6;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  margin-bottom: 12px;
+}
+
+.passport-application-header h1 {
+  color: #fff;
+  font-size: clamp(30px, 4vw, 40px);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.passport-application-header p {
+  color: #d5e0ef;
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.7;
+}
+
+.passport-application-content {
+  padding: 50px 0 80px;
+}
+
+.application-form-card,
+.application-summary-card {
+  background: #fff;
+  border: 1px solid #e8edf4;
+  border-radius: 13px;
+  padding: 30px;
+  box-shadow: var(--shadow-sm);
+}
+
+.application-form-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 25px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.application-heading-icon,
+.application-summary-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--green);
+  background: #eaf6f1;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.application-form-heading h2 {
+  color: var(--primary);
+  font-size: 21px;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.application-form-heading p {
+  color: var(--text-muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+.application-form-section {
+  padding-bottom: 28px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.application-form-section h3 {
+  color: var(--primary);
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.application-label {
+  display: block;
+  color: #34445a;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.application-input {
+  min-height: 47px;
+  border: 1px solid #dfe6ef;
+  border-radius: 7px;
+  color: var(--text-dark);
+  font-size: 13px;
+  box-shadow: none !important;
+}
+
+textarea.application-input {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.application-input:focus {
+  border-color: var(--green);
+}
+
+.application-declaration {
+  background: #f6f9fc;
+  border: 1px solid #e8edf4;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 22px;
+}
+
+.application-declaration label {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  color: #526176;
+  font-size: 12px;
+  line-height: 1.7;
+  cursor: pointer;
+}
+
+.application-declaration input {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: var(--green);
+  flex-shrink: 0;
+}
+
+.application-form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.application-back-button,
+.application-continue-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 45px;
+  padding: 11px 18px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 800;
+  transition: var(--transition);
+}
+
+.application-back-button {
+  background: #fff;
+  color: var(--primary);
+  border: 1px solid #dfe6ef;
+}
+
+.application-back-button:hover {
+  background: #f3f6fa;
+}
+
+.application-continue-button {
+  background: var(--green);
+  color: #fff;
+  border: 1px solid var(--green);
+}
+
+.application-continue-button:hover {
+  background: #117c58;
+  border-color: #117c58;
+}
+
+.application-error {
+  color: #c0392b;
+  background: #fff1f0;
+  border: 1px solid #ffd7d2;
+  border-radius: 7px;
+  padding: 12px 14px;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.application-summary-card {
+  padding: 25px;
+}
+
+.application-summary-icon {
+  margin-bottom: 18px;
+}
+
+.application-summary-card h3 {
+  color: var(--primary);
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 22px;
+}
+
+.application-summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.application-summary-item span {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.application-summary-item strong {
+  color: var(--primary);
+  font-size: 13px;
+}
+
+.application-summary-notice {
+  background: #f5f8fc;
+  border-left: 3px solid var(--green);
+  border-radius: 5px;
+  padding: 13px;
+  margin-top: 22px;
+  color: #596b80;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.application-review {
+  background: #f2faf6;
+  border: 1px solid #ccebdd;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 28px;
+}
+
+.application-review-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--green);
+  margin-bottom: 12px;
+}
+
+.application-review-heading h3 {
+  color: var(--primary);
+  font-size: 17px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.application-review > p {
+  color: #526b61;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.application-review-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 11px 0;
+  border-bottom: 1px solid #dcefe5;
+  font-size: 13px;
+}
+
+.application-review-row span {
+  color: #61766d;
+}
+
+.application-review-row strong {
+  color: var(--primary);
+  text-align: right;
+}
+
+.application-review .application-review-note {
+  margin: 15px 0 0;
+  font-weight: 600;
+}
+
+
+.application-submit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 20px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 7px;
+  background: var(--green);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  transition: var(--transition);
+}
+
+.application-submit-button:hover:not(:disabled) {
+  background: #117c58;
+}
+
+.application-submit-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.application-success {
+  margin-top: 22px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #ccebdd;
+  border-radius: 9px;
+}
+
+.application-success h4 {
+  color: var(--green);
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.application-success p {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.application-reference {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 15px;
+  margin: 15px 0;
+  background: #f2faf6;
+  border: 1px dashed #a8d9c1;
+  border-radius: 7px;
+}
+
+.application-reference span {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.application-reference strong {
+  color: var(--primary);
+  font-size: 19px;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  .passport-application-content {
+    padding: 30px 0 55px;
+  }
+
+  .application-form-card,
+  .application-summary-card {
+    padding: 21px;
+  }
+
+  .application-form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .application-back-button,
+  .application-continue-button {
+    width: 100%;
+  }
+
+  .application-review-row {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .application-review-row strong {
+    text-align: left;
+  }
+}
