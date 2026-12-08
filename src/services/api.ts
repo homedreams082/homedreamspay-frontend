@@ -114,6 +114,7 @@ export const apiRequest = async <T = unknown>(
     "/auth/register",
     "/auth/refresh",
     "/auth/logout",
+    "/auth/change-password",
   ];
 
   const shouldRefresh =

@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Wallet, Menu, X, ChevronDown, LayoutDashboard, LogOut } from "lucide-react";
+import { Menu, X, ChevronDown, LayoutDashboard, LogOut, UserRound } from "lucide-react";
 
 import { useAuth } from "../context/useAuth";
 import "./Navbar.css";
@@ -23,24 +23,11 @@ const Navbar = () => {
       <div className="container">
         {/* BRAND */}
         <Link to="/" className="navbar-brand d-flex align-items-center gap-2" onClick={closeMenu}>
-          <span className="brand-icon">
-            <Wallet size={23} />
-          </span>
-
-          <span className="brand-name">
-            HomeDreams<span>Pay</span>
-          </span>
+          <img src="/images/home-dreams-logo1.png" alt="HomeDreams Pay" className="brand-logo" />
         </Link>
 
         {/* MOBILE TOGGLE */}
-        <button
-          className="navbar-toggler border-0 shadow-none"
-          type="button"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-          aria-expanded={menuOpen}
-          aria-controls="mainNavbar"
-        >
+        <button className="navbar-toggler border-0 shadow-none" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="mainNavbar">
           {menuOpen ? <X size={25} /> : <Menu size={25} />}
         </button>
 
@@ -55,26 +42,18 @@ const Navbar = () => {
             </li>
             <li className="nav-item">
               <a href="/#services" className="nav-link d-flex align-items-center gap-1" onClick={closeMenu}>
-                Our Services <ChevronDown size={14} />
+                Services <ChevronDown size={14} />
               </a>
             </li>
 
             <li className="nav-item">
-              <a
-                href="/#faqs"
-                className="nav-link"
-                onClick={closeMenu}
-              >
+              <a href="/#faqs" className="nav-link" onClick={closeMenu}>
                 FAQs
               </a>
             </li>
 
             <li className="nav-item">
-              <a
-                href="/#contact"
-                className="nav-link"
-                onClick={closeMenu}
-              >
+              <a href="/#contact" className="nav-link" onClick={closeMenu}>
                 Contact
               </a>
             </li>
@@ -87,22 +66,15 @@ const Navbar = () => {
                 Hello, {user?.fullName?.split(" ")[0]}
               </span>
 
-              <Link
-                to="/dashboard"
-                className="btn btn-primary-custom"
-                onClick={closeMenu}
-              >
-                <LayoutDashboard size={16} />
+              <Link to="/dashboard" className="btn btn-primary-custom" onClick={closeMenu}> <LayoutDashboard size={16} />
                 Dashboard
               </Link>
+              <Link to="/profile" className="btn btn-login" onClick={closeMenu}> <UserRound size={16} />
+                Profile
+              </Link>
 
-              <button
-                type="button"
-                className="btn btn-login"
-                onClick={handleLogout}
-              >
-                <LogOut size={16} />
-                Sign out
+              <button type="button" className="btn btn-login" onClick={handleLogout}>
+                <LogOut size={16} /> Logout
               </button>
             </div>
           ) : (

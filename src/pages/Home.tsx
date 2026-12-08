@@ -93,6 +93,7 @@ const faqs = [
 const Home = () => {
   return (
     <main className="home-page">
+      <section className="welcome-banner" aria-label="Welcome to HomeDreams Pay" />
 
       {/* HERO SECTION */}
       <section className="hero-section">
@@ -202,6 +203,81 @@ const Home = () => {
               </div>
             </div>
 
+          </div>
+        </div>
+      </section>
+
+      {/* HOMEDREAMS PAY HIGHLIGHTS */}
+      <section className="home-carousel-section" aria-label="HomeDreams Pay highlights">
+        <div className="container">
+          <div className="home-carousel-heading">
+            <span className="home-carousel-eyebrow">DISCOVER HOMEDREAMS PAY</span>
+            <h2>Payments designed around <span>you.</span></h2>
+            <p>Explore a simpler, more convenient way to access trusted payment services.</p>
+          </div>
+
+          <div
+            id="homeHighlightsCarousel"
+            className="carousel slide carousel-fade home-carousel"
+            data-bs-ride="carousel"
+            data-bs-interval="6500"
+            data-bs-pause="hover"
+            aria-roledescription="carousel"
+          >
+            <div className="carousel-indicators">
+              {[0, 1, 2, 3, 4, 5, 6].map((slide) => (
+                <button
+                  key={slide}
+                  type="button"
+                  data-bs-target="#homeHighlightsCarousel"
+                  data-bs-slide-to={slide}
+                  className={slide === 0 ? 'active' : ''}
+                  aria-current={slide === 0 ? 'true' : undefined}
+                  aria-label={`Go to highlight ${slide + 1}`}
+                />
+              ))}
+            </div>
+
+            <div className="carousel-inner">
+              {[
+                ['sliding-image.jpeg', 'Secure transactions'],
+                ['sliding-image1.jpeg', 'Convenient digital payments'],
+                ['sliding-image2.jpeg', 'Reliable payment services'],
+                ['sliding-image3.jpeg', 'Simple payment experience'],
+                ['sliding-image4.jpeg', 'Accessible services'],
+                ['sliding-image5.jpeg', 'Trusted payment platform'],
+                ['sliding-image6.jpeg', 'HomeDreams Pay services'],
+              ].map(([image, description], index) => (
+                <div className={`carousel-item${index === 0 ? ' active' : ''}`} key={image}>
+                  <img
+                    src={`/images/${image}`}
+                    className="d-block w-100"
+                    alt={`HomeDreams Pay: ${description}`}
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                </div>
+              ))}
+            </div>
+
+            <button
+              className="carousel-control-prev"
+              type="button"
+              data-bs-target="#homeHighlightsCarousel"
+              data-bs-slide="prev"
+              aria-label="Previous highlight"
+            >
+              <span className="carousel-control-prev-icon" aria-hidden="true" />
+            </button>
+            <button
+              className="carousel-control-next"
+              type="button"
+              data-bs-target="#homeHighlightsCarousel"
+              data-bs-slide="next"
+              aria-label="Next highlight"
+            >
+              <span className="carousel-control-next-icon" aria-hidden="true" />
+            </button>
           </div>
         </div>
       </section>

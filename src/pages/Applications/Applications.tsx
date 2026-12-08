@@ -1,15 +1,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  FileText,
-  CalendarDays,
-  RefreshCw,
-  ArrowRight,
-  Clock3,
-  CheckCircle2,
-  AlertCircle,
-} from "lucide-react";
+import { FileText, CalendarDays, RefreshCw, ArrowRight, Clock3, CheckCircle2, AlertCircle } from "lucide-react";
 
 import { useAuth } from "../../context/useAuth";
 import { apiRequest } from "../../services/api";
@@ -22,15 +14,7 @@ interface Application {
   service: string;
   passportType: "5-year" | "10-year";
   applicationType: "fresh" | "change-of-data";
-  status:
-    | "received"
-    | "under-review"
-    | "awaiting-payment"
-    | "payment-pending"
-    | "processing"
-    | "completed"
-    | "rejected"
-    | "cancelled";
+  status: | "received" | "under-review" | "awaiting-payment" | "payment-pending" | "processing" | "completed" | "rejected" | "cancelled";
   createdAt: string;
   updatedAt: string;
 }

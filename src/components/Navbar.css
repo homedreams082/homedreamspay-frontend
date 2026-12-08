@@ -5,15 +5,25 @@
 
 .main-navbar {
   min-height: 78px;
-  padding: 12px 0;
-  background: rgba(255, 255, 255, 0.97) !important;
+  /* padding: 12px 0; */
+  /* background: rgba(255, 255, 255, 0.97) !important; */
+  background: radial-gradient(ellipse at 50% 0, rgba(217, 232, 249, 0.75), transparent 58%), #f5f8fc;
   border-bottom: 1px solid #edf1f6;
   z-index: 1050;
+}
+.navbar{
+  padding: 0 !important;
 }
 
 .main-navbar .navbar-brand {
   padding: 0;
   margin: 0;
+}
+
+.brand-logo {
+  width: 140px;
+  height: 68px;
+  object-fit: contain;
 }
 
 .brand-icon {

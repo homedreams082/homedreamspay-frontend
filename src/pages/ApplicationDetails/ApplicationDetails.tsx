@@ -1,9 +1,10 @@
-
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useAuth } from "../../context/useAuth";
 import { apiRequest } from "../../services/api";
 import "./ApplicationDetails.css";
+import PaymentReceipt from "./PaymentReceipt";
+import PaymentCheckout from "./PaymentCheckout";
 
 interface Application {
   _id: string;
@@ -37,6 +38,29 @@ interface ApplicationResponse {
   application: Application;
 }
 
+interface Payment {
+  paymentId: string;
+  transactionReference: string;
+  passportFee: number;
+  serviceCharge: number;
+  totalAmount: number;
+  amountInNaira: number;
+  currency: string;
+  status: string;
+  gateway: string;
+  paymentMethod: string | null;
+  paidAt: string | null;
+  createdAt: string;
+  checkoutUrl?: string | null;
+}
+
+interface PaymentHistoryResponse {
+  success: boolean;
+  applicationReference: string;
+  count: number;
+  payments: Payment[];
+}
+
 const statusLabels: Record<string, string> = {
   received: "Application Received",
   "under-review": "Under Review",
@@ -65,65 +89,114 @@ const statusProgress: Record<string, number> = {
   completed: 4,
 };
 
+const paymentStatusLabels: Record<string, string> = {
+  initiated: "Initiated",
+  pending: "Pending",
+  successful: "Successful",
+  failed: "Failed",
+  cancelled: "Cancelled",
+};
+
 const ApplicationDetails = () => {
   const { applicationId } = useParams();
   const { token } = useAuth();
 
   const [application, setApplication] = useState<Application | null>(null);
+  const [payments, setPayments] = useState<Payment[]>([]);
+
   const [isLoading, setIsLoading] = useState(true);
+  const [isPaymentsLoading, setIsPaymentsLoading] = useState(true);
+
   const [error, setError] = useState("");
-  const [showNin, setShowNin] = useState(false);
-  const [showPassportNumber, setShowPassportNumber] = useState(false);
+  const [paymentError, setPaymentError] = useState("");
+  const [selectedReceipt, setSelectedReceipt] = useState<Payment | null>(null);
 
   useEffect(() => {
     let isMounted = true;
-
-    const fetchApplication = async () => {
+    const fetchDetails = async () => {
       if (!applicationId || !token) {
         if (isMounted) {
           setError("Unable to identify this application.");
           setIsLoading(false);
+          setIsPaymentsLoading(false);
         }
         return;
       }
 
-      try {
-        const response = await apiRequest<ApplicationResponse>(
-          `/applications/${applicationId}`,
-          { token }
-        );
+      // Fetch application information.
+      const applicationRequest = apiRequest<ApplicationResponse>(
+        `/applications/${applicationId}`,
+        { token }
+      );
 
+      // Fetch payment history independently.
+      const paymentsRequest = apiRequest<PaymentHistoryResponse>(
+        `/payments/application/${applicationId}`,
+        { token }
+      );
+
+      try {
+        const response = await applicationRequest;
         if (isMounted) {
           setApplication(response.application);
           setError("");
         }
       } catch (err) {
         if (isMounted) {
-          setError(
-            err instanceof Error
-              ? err.message
-              : "Unable to retrieve application details."
-          );
+          setError( err instanceof Error ? err.message : "Unable to retrieve application details." );
         }
       } finally {
         if (isMounted) {
           setIsLoading(false);
         }
       }
+      try {
+        const response = await paymentsRequest;
+        if (isMounted) {
+          setPayments(response.payments || []);
+          setPaymentError("");
+        }
+      } catch (err) {
+        if (isMounted) {
+          setPaymentError(
+            err instanceof Error ? err.message : "Unable to retrieve payment history."
+          );
+        }
+      } finally {
+        if (isMounted) {
+          setIsPaymentsLoading(false);
+        }
+      }
     };
 
-    fetchApplication();
+    fetchDetails();
 
     return () => {
       isMounted = false;
     };
   }, [applicationId, token]);
 
+  const handlePaymentUpdated = ( updatedPayment: Payment, updatedApplicationStatus: string ) => {
+    setPayments((previousPayments) => {
+      const exists = previousPayments.some(
+        (payment) => payment.paymentId === updatedPayment.paymentId
+      );
+
+      if (exists) {
+        return previousPayments.map((payment) =>
+          payment.paymentId === updatedPayment.paymentId ? updatedPayment : payment
+        );
+      }
+      return [updatedPayment, ...previousPayments];
+    });
+    setApplication((previousApplication) =>
+      previousApplication ? { ...previousApplication, status: updatedApplicationStatus, updatedAt: new Date().toISOString(), } : previousApplication
+    );
+  };
+
   const formatDate = (date?: string | null) => {
     if (!date) return "Not provided";
-
     const parsedDate = new Date(date);
-
     if (Number.isNaN(parsedDate.getTime())) {
       return "Not provided";
     }
@@ -135,15 +208,58 @@ const ApplicationDetails = () => {
     });
   };
 
+  const formatDateTime = (date?: string | null) => {
+    if (!date) return "Not available";
+    const parsedDate = new Date(date);
+    if (Number.isNaN(parsedDate.getTime())) {
+      return "Not available";
+    }
+
+    return parsedDate.toLocaleString("en-NG", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+    });
+  };
+
   const formatValue = (value?: string | null) =>
     value?.trim() || "Not provided";
 
-  const maskValue = (value?: string | null) => {
-    if (!value) return "Not provided";
+  const formatMoney = (amountInKobo: number, currency = "NGN") => {
+    return new Intl.NumberFormat("en-NG", {
+      style: "currency",
+      currency,
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(amountInKobo / 100);
+  };
 
-    if (value.length <= 4) return "••••";
+  const getPaymentStatusLabel = (status: string) =>
+    paymentStatusLabels[status] || status;
 
-    return `${"•".repeat(value.length - 4)}${value.slice(-4)}`;
+  const getPaymentStatusClass = (status: string) =>
+    `payment-status payment-status-${status}`;
+
+  const getPaymentMethodLabel = (method: string | null) => {
+    if (!method) return "Not available";
+
+    const labels: Record<string, string> = {
+      transfer: "Bank Transfer",
+      card: "Card",
+      ussd: "USSD",
+      wallet: "Wallet",
+    };
+
+    return labels[method] || method;
+  };
+
+  const getGatewayLabel = (gateway: string) => {
+    if (gateway === "demo") return "Demo Payment";
+    if (gateway === "flutterwave") return "Flutterwave";
+
+    return gateway;
   };
 
   if (isLoading) {
@@ -178,8 +294,7 @@ const ApplicationDetails = () => {
     application.status
   );
 
-  const currentProgress =
-    statusProgress[application.status] ?? -1;
+  const currentProgress = statusProgress[application.status] ?? -1;
 
   return (
     <div className="application-details-page">
@@ -313,62 +428,24 @@ const ApplicationDetails = () => {
           <div className="details-section-heading">
             <h2>Identity Information</h2>
             <p>
-              Sensitive information is hidden by default for your security.
+              Sensitive identification numbers are masked for your security.
             </p>
           </div>
 
           <div className="details-grid">
             <div className="details-field">
               <span>National Identification Number (NIN)</span>
-
-              <div className="details-sensitive-value">
-                <strong>
-                  {showNin
-                    ? formatValue(personalDetails.nin)
-                    : maskValue(personalDetails.nin)}
-                </strong>
-
-                {personalDetails.nin && (
-                  <button
-                    type="button"
-                    className="details-reveal-button"
-                    onClick={() => setShowNin((previous) => !previous)}
-                    aria-label={showNin ? "Hide NIN" : "Reveal NIN"}
-                  >
-                    {showNin ? "Hide" : "Show"}
-                  </button>
-                )}
-              </div>
+              <strong className="details-masked-value">
+                {formatValue(personalDetails.nin)}
+              </strong>
             </div>
 
             {application.applicationType === "change-of-data" && (
               <div className="details-field">
                 <span>Existing Passport Number</span>
-
-                <div className="details-sensitive-value">
-                  <strong>
-                    {showPassportNumber
-                      ? formatValue(personalDetails.passportNumber)
-                      : maskValue(personalDetails.passportNumber)}
-                  </strong>
-
-                  {personalDetails.passportNumber && (
-                    <button
-                      type="button"
-                      className="details-reveal-button"
-                      onClick={() =>
-                        setShowPassportNumber((previous) => !previous)
-                      }
-                      aria-label={
-                        showPassportNumber
-                          ? "Hide passport number"
-                          : "Reveal passport number"
-                      }
-                    >
-                      {showPassportNumber ? "Hide" : "Show"}
-                    </button>
-                  )}
-                </div>
+                <strong className="details-masked-value">
+                  {formatValue(personalDetails.passportNumber)}
+                </strong>
               </div>
             )}
           </div>
@@ -428,19 +505,17 @@ const ApplicationDetails = () => {
         <section className="details-section tracking-section">
           <div className="details-section-heading">
             <h2>Application Progress</h2>
-            <p>
-              Follow the progress of your passport application.
-            </p>
+            <p>Follow the progress of your passport application.</p>
           </div>
 
           {isTerminalStatus ? (
-            <div className={`tracking-current-status terminal-${application.status}`}>
+            <div
+              className={`tracking-current-status terminal-${application.status}`}
+            >
               <span className="tracking-indicator"></span>
 
               <div>
-                <strong>
-                  {statusLabels[application.status]}
-                </strong>
+                <strong>{statusLabels[application.status]}</strong>
 
                 <p>
                   {application.status === "rejected"
@@ -500,25 +575,162 @@ const ApplicationDetails = () => {
           )}
         </section>
 
-        {/* Payment section */}
+        <PaymentCheckout
+          applicationId={application._id}
+          applicationStatus={application.status}
+          payments={payments}
+          onPaymentUpdated={handlePaymentUpdated}
+        />
+
+        {/* Payment history */}
         <section className="details-section payment-details-section">
           <div className="details-section-heading">
             <h2>Payment Information</h2>
-            <p>Payment details for this passport application.</p>
+            <p>
+              Transaction records and payment status for this application.
+            </p>
           </div>
 
-          <div className="payment-not-available">
-            <div className="payment-icon">₦</div>
-
-            <div>
-              <strong>Payment information not available yet</strong>
-              <p>
-                Payment processing and transaction records will appear here
-                once the payment service is integrated.
-              </p>
+          {isPaymentsLoading ? (
+            <div className="payment-empty-state">
+              <div className="details-loading-spinner"></div>
+              <p>Loading payment history...</p>
             </div>
-          </div>
+          ) : paymentError ? (
+            <div className="payment-error-state">
+              <strong>Unable to load payment history</strong>
+              <p>{paymentError}</p>
+            </div>
+          ) : payments.length === 0 ? (
+            <div className="payment-empty-state">
+              <div className="payment-icon">₦</div>
+              <div>
+                <strong>No payment records yet</strong>
+                <p>
+                  Payment transactions associated with this application will
+                  appear here once a payment has been initiated.
+                </p>
+              </div>
+            </div>
+          ) : (
+            <div className="payment-history-list">
+              {payments.map((payment) => (
+                <article
+                  className="payment-record"
+                  key={payment.paymentId}
+                >
+                  <div className="payment-record-header">
+                    <div className="payment-record-title">
+                      <div className="payment-icon">₦</div>
+
+                      <div>
+                        <strong>
+                          {formatMoney(
+                            payment.totalAmount,
+                            payment.currency
+                          )}
+                        </strong>
+
+                        <span>
+                          {getGatewayLabel(payment.gateway)}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="payment-record-actions">
+                      <span className={getPaymentStatusClass(payment.status)}>
+                        {getPaymentStatusLabel(payment.status)}
+                      </span>
+
+                      {payment.status === "successful" && (
+                        <button
+                          type="button"
+                          className="payment-receipt-button"
+                          onClick={() => setSelectedReceipt(payment)}>
+                          View Receipt
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  {payment.gateway === "demo" && (
+                    <div className="payment-demo-notice">
+                      <strong>DEMO PAYMENT</strong>
+                      <span>
+                        This is a simulated transaction. No real money was
+                        transferred.
+                      </span>
+                    </div>
+                  )}
+
+                  <div className="payment-record-reference">
+                    <span>Transaction Reference</span>
+                    <strong>{payment.transactionReference}</strong>
+                  </div>
+
+                  <div className="payment-breakdown">
+                    <div>
+                      <span>Passport Fee</span>
+                      <strong>
+                        {formatMoney(
+                          payment.passportFee,
+                          payment.currency
+                        )}
+                      </strong>
+                    </div>
+
+                    <div>
+                      <span>HomeDreams Service Charge</span>
+                      <strong>
+                        {formatMoney(
+                          payment.serviceCharge,
+                          payment.currency
+                        )}
+                      </strong>
+                    </div>
+
+                    <div className="payment-total">
+                      <span>Total Amount</span>
+                      <strong>
+                        {formatMoney(
+                          payment.totalAmount,
+                          payment.currency
+                        )}
+                      </strong>
+                    </div>
+                  </div>
+
+                  <div className="payment-record-footer">
+                    <div>
+                      <span>Payment Method</span>
+                      <strong>
+                        {getPaymentMethodLabel(payment.paymentMethod)}
+                      </strong>
+                    </div>
+
+                    <div>
+                      <span>Transaction Date</span>
+                      <strong>{formatDateTime(payment.createdAt)}</strong>
+                    </div>
+
+                    <div>
+                      <span>Payment Date</span>
+                      <strong>{formatDateTime(payment.paidAt)}</strong>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
         </section>
+
+        {selectedReceipt && (
+          <PaymentReceipt
+            payment={selectedReceipt}
+            application={application}
+            onClose={() => setSelectedReceipt(null)}
+          />
+        )}
       </div>
     </div>
   );

@@ -6,7 +6,7 @@ import "./Login.css";
 
 const Login = () => {
   const navigate = useNavigate();
-  const { login, isLoading } = useAuth();
+  const { login, isLoading, user } = useAuth();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -23,7 +23,15 @@ const Login = () => {
         password,
       });
 
-      navigate("/dashboard");
+      if (user?.role === "platform_admin") {
+        navigate("/admin/dashboard");
+      } else if (user?.role === "merchant") {
+        navigate("/merchant/dashboard");
+      } else if (user?.role === "institution_admin") {
+        navigate("/institution/dashboard");
+      } else {
+        navigate("/dashboard");
+      }
     } catch (err) {
       setError(
         err instanceof Error

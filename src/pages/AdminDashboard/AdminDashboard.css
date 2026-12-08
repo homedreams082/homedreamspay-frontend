@@ -1,0 +1,276 @@
+
+/* =========================================
+   HOMEDREAMS PAY - ADMIN DASHBOARD
+========================================= */
+
+.admin-dashboard {
+  min-height: 100vh;
+  padding-top: 55px !important;
+  padding-bottom: 70px !important;
+  background: #f5f7fb;
+  color: #17243a;
+}
+
+/* Dashboard headings */
+
+.admin-dashboard h2 {
+  color: #17243a;
+  font-size: 2rem;
+  letter-spacing: -0.8px;
+}
+
+.admin-dashboard h4,
+.admin-dashboard h5 {
+  color: #17243a;
+  letter-spacing: -0.3px;
+}
+
+.admin-dashboard .text-muted {
+  color: #718096 !important;
+  line-height: 1.7;
+}
+
+.admin-dashboard > div:first-child .badge {
+  padding: 8px 13px;
+  border-radius: 30px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  background: #e8efff !important;
+  color: #2454c5 !important;
+}
+
+/* General cards */
+
+.admin-dashboard .card {
+  border: 1px solid #e9edf5 !important;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 5px 20px rgba(25, 42, 70, 0.045) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-dashboard .card-body {
+  padding: 28px;
+}
+
+/* Administrator account */
+
+.admin-dashboard .card:first-of-type {
+  background: linear-gradient(120deg, #ffffff, #f8faff);
+}
+
+.admin-dashboard .card:first-of-type p {
+  color: #536176;
+  font-size: 14px;
+}
+
+/* Merchant management */
+
+.admin-dashboard .card-body h4 {
+  font-size: 1.35rem;
+  font-weight: 750;
+}
+
+.admin-dashboard form {
+  margin-top: 25px;
+}
+
+.admin-dashboard .form-label {
+  display: block;
+  color: #344258;
+  font-size: 13px;
+  font-weight: 650;
+  margin-bottom: 9px;
+}
+
+.admin-dashboard .form-control {
+  min-height: 48px;
+  padding: 12px 15px;
+  border: 1px solid #dce3ee;
+  border-radius: 9px;
+  background-color: #fbfcfe;
+  color: #17243a;
+  font-size: 14px;
+  box-shadow: none;
+  transition: all 0.2s ease;
+}
+
+.admin-dashboard .form-control::placeholder {
+  color: #a0aabd;
+}
+
+.admin-dashboard .form-control:focus {
+  border-color: #3568db;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(53, 104, 219, 0.11);
+}
+
+.admin-dashboard .form-control:disabled {
+  background: #f0f2f6;
+}
+
+/* Buttons */
+
+.admin-dashboard .btn {
+  min-height: 44px;
+  padding: 11px 20px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 650;
+  transition: all 0.2s ease;
+}
+
+.admin-dashboard .btn-primary {
+  background: #2458ce;
+  border-color: #2458ce;
+  box-shadow: 0 4px 10px rgba(36, 88, 206, 0.15);
+}
+
+.admin-dashboard .btn-primary:hover {
+  background: #1948b3;
+  border-color: #1948b3;
+  transform: translateY(-1px);
+}
+
+.admin-dashboard .btn-success {
+  background: #13865b;
+  border-color: #13865b;
+}
+
+.admin-dashboard .btn-success:hover {
+  background: #0e704b;
+  border-color: #0e704b;
+}
+
+.admin-dashboard .btn-outline-danger {
+  border-color: #e2a0a0;
+  color: #c53d3d;
+}
+
+.admin-dashboard .btn-outline-danger:hover {
+  background: #c53d3d;
+  border-color: #c53d3d;
+  color: #ffffff;
+}
+
+/* Feedback alerts */
+
+.admin-dashboard .alert {
+  border: none;
+  border-radius: 10px;
+  padding: 15px 18px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.admin-dashboard .alert-success {
+  background: #e9f8f0;
+  color: #176b43;
+}
+
+.admin-dashboard .alert-danger {
+  background: #fff0f0;
+  color: #b52f3b;
+}
+
+.admin-dashboard .alert-warning {
+  background: #fff7e5;
+  color: #805a12;
+}
+
+/* Merchant activation result */
+
+.admin-dashboard .border.rounded {
+  border: 1px solid #dce7fa !important;
+  border-radius: 13px !important;
+  background: #f8faff;
+}
+
+.admin-dashboard .border.rounded h5 {
+  color: #1746a2;
+}
+
+.admin-dashboard .border.rounded p {
+  color: #536176;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.admin-dashboard .border.rounded .form-control {
+  background: #ffffff;
+  min-height: 90px;
+  resize: vertical;
+  font-size: 12px;
+}
+
+/* Status badges */
+
+.admin-dashboard .badge.bg-warning {
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+/* Other management cards */
+
+.admin-dashboard .row.g-4 > div > .card {
+  height: 100%;
+}
+
+.admin-dashboard .row.g-4 > div > .card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(25, 42, 70, 0.08) !important;
+}
+
+.admin-dashboard .row.g-4 h5 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.admin-dashboard .row.g-4 .badge.bg-secondary {
+  background: #edf0f5 !important;
+  color: #69768a !important;
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* Sign out */
+
+.admin-dashboard > .btn-outline-danger {
+  margin-top: 30px !important;
+}
+
+/* Responsive layout */
+
+@media (max-width: 767px) {
+  .admin-dashboard {
+    padding-top: 30px !important;
+    padding-bottom: 45px !important;
+  }
+
+  .admin-dashboard h2 {
+    font-size: 1.65rem;
+  }
+
+  .admin-dashboard .card-body {
+    padding: 21px;
+  }
+
+  .admin-dashboard .card-body h4 {
+    font-size: 1.2rem;
+  }
+
+  .admin-dashboard form .btn {
+    width: 100%;
+  }
+
+  .admin-dashboard .border.rounded {
+    padding: 18px !important;
+  }
+
+  .admin-dashboard .border.rounded .btn {
+    width: 100%;
+  }
+}

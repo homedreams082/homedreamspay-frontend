@@ -2,9 +2,10 @@
 .auth-section {
   min-height: 85vh;
   padding: 75px 0;
-  background:
+  /* background:
     radial-gradient(circle at 10% 10%, #e8f3ff 0, transparent 35%),
-    linear-gradient(135deg, #f7f9fc, #ffffff);
+    linear-gradient(135deg, #f7f9fc, #ffffff); */
+  background: radial-gradient(ellipse at 50% 0, rgba(217, 232, 249, 0.75), transparent 58%), #f5f8fc;
 }
 
 .auth-container {

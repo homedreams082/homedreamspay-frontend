@@ -1,23 +1,40 @@
 
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../../context/useAuth";
+import type { UserRole } from "../../context/authTypes";
 
-const ProtectedRoute = () => {
-  const { isAuthenticated, isLoading } = useAuth();
+interface ProtectedRouteProps {
+  allowedRoles?: UserRole[];
+}
+
+const getDashboardPath = (role: UserRole) => {
+  switch (role) {
+    case "platform_admin":
+      return "/admin/dashboard";
+
+    case "merchant":
+      return "/merchant/dashboard";
+
+    case "institution_admin":
+      return "/institution/dashboard";
+
+    default:
+      return "/dashboard";
+  }
+};
+
+const ProtectedRoute = ({
+  allowedRoles,
+}: ProtectedRouteProps) => {
+  const { user, isAuthenticated, isLoading } = useAuth();
   const location = useLocation();
 
-  // Wait for session restoration
   if (isLoading) {
     return (
       <div className="d-flex justify-content-center align-items-center min-vh-100">
         <div className="text-center">
-          <div
-            className="spinner-border text-primary"
-            role="status"
-          >
-            <span className="visually-hidden">
-              Loading...
-            </span>
+          <div className="spinner-border text-primary" role="status">
+            <span className="visually-hidden">Loading...</span>
           </div>
 
           <p className="mt-3 text-muted">
@@ -28,13 +45,21 @@ const ProtectedRoute = () => {
     );
   }
 
-  // Redirect unauthenticated users
-  if (!isAuthenticated) {
+  if (!isAuthenticated || !user) {
     return (
       <Navigate
         to="/login"
         replace
         state={{ from: location }}
+      />
+    );
+  }
+
+  if (allowedRoles && !allowedRoles.includes(user.role)) {
+    return (
+      <Navigate
+        to={getDashboardPath(user.role)}
+        replace
       />
     );
   }
